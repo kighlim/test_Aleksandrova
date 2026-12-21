@@ -1,0 +1,24 @@
+{% extends 'layouts/basic.html' %}
+{% block title %}Новое объявление{% endblock %}
+{% block content %}
+<div class="layout">
+  <aside>
+    <h3>Рубрики</h3>
+    <ul>
+      {% for r in rubrics %}
+        <li><a href="{% url 'rubric_bbs' rubric_id=r.pk %}">{{ r.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+  <section class="content">
+    <h1>Новое объявление</h1>
+    <div class="card">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Опубликовать</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

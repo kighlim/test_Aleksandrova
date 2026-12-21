@@ -1,0 +1,28 @@
+# Исходные методички, задания и скриншоты
+*.pdf
+*.png
+*.jpg
+*.jpeg
+/*.docx
+
+# Виртуальные окружения и кэш Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Служебные файлы Freebuff
+.freebuff/
+
+# Тома БД и локальные базы данных
+postgres_data/
+clickhouse_data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Артефакты сборки C++
+*.exe
+*.obj
+*.pdb
+*.ilk

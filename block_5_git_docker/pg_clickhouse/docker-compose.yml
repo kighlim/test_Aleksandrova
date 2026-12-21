@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:15
+    restart: always
+    container_name: postgres
+    environment:
+      POSTGRES_USER: test          # имя пользователя PostgreSQL
+      POSTGRES_PASSWORD: "1"       # пароль пользователя PostgreSQL
+      POSTGRES_DB: postgres        # имя базы данных
+    ports:
+      - "5432:5432"                # хост:контейнер — порт PostgreSQL
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data   # сохранение данных на хосте
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    restart: always
+    container_name: clickhouse
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: "1"
+      CLICKHOUSE_DB: default
+    ports:
+      - "8123:8123"                # HTTP-интерфейс ClickHouse
+      - "9000:9000"                # нативный TCP-порт ClickHouse
+    volumes:
+      - ./clickhouse_data:/var/lib/clickhouse      # сохранение данных на хосте
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144

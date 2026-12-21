@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Результат работы hello.py (создается в контейнере)
+docker_python_project/result/*
+!docker_python_project/result/.gitkeep
+
+# Данные баз данных (тома Docker, создаются при docker compose up)
+pg_clickhouse/postgres_data/*
+!pg_clickhouse/postgres_data/.gitkeep
+pg_clickhouse/clickhouse_data/*
+!pg_clickhouse/clickhouse_data/.gitkeep
+
+# Секреты и логи
+.env
+*.log
+
+# IDE и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

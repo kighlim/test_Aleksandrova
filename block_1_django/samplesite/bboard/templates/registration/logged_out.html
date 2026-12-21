@@ -1,0 +1,9 @@
+{% extends 'layouts/basic.html' %}
+{% block title %}Выход выполнен{% endblock %}
+{% block content %}
+<h1>Вы вышли из системы</h1>
+<div class="card" style="max-width:460px;">
+  <p>Сеанс завершён. Спасибо за работу!</p>
+  <p><a class="btn-link" href="{% url 'login' %}">Войти снова</a> · <a class="btn-link" href="{% url 'index' %}">На главную</a></p>
+</div>
+{% endblock %}

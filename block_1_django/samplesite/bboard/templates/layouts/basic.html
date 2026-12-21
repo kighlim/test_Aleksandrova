@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Доска объявлений{% endblock %} — samplesite</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6fb; color: #1f2937; }
+    header { background: #1f3a5f; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    header .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; margin-right: auto; }
+    header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    header nav a, header nav button { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,.12); border: 0; font-size: 14px; cursor: pointer; }
+    header nav a:hover, header nav button:hover { background: rgba(255,255,255,.25); }
+    header nav .user { font-size: 14px; opacity: .85; padding: 0 4px; }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .layout { display: flex; gap: 24px; align-items: flex-start; }
+    aside { width: 220px; flex: 0 0 220px; background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    aside h3 { margin-top: 0; font-size: 16px; }
+    aside ul { list-style: none; padding: 0; margin: 0; }
+    aside li { margin-bottom: 6px; }
+    aside a { color: #1f4e78; text-decoration: none; }
+    aside a:hover { text-decoration: underline; }
+    section.content, .content { flex: 1 1 auto; min-width: 0; }
+    .card { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .card h2 { margin: 0 0 8px; font-size: 19px; }
+    .card h2 a { color: #1f4e78; text-decoration: none; }
+    .card h2 a:hover { text-decoration: underline; }
+    .meta { color: #6b7280; font-size: 13px; margin: 8px 0 0; }
+    .pagination { display: flex; align-items: center; gap: 12px; margin: 16px 0; font-size: 14px; }
+    .pagination a { padding: 5px 10px; border-radius: 6px; background: #1f4e78; color: #fff; text-decoration: none; }
+    .pagination span { color: #374151; }
+    .messages { list-style: none; padding: 0; margin: 0 0 16px; }
+    .messages li { background: #e2efda; border-left: 4px solid #2e7d32; padding: 8px 12px; border-radius: 6px; margin-bottom: 6px; }
+    form p { margin: 0 0 12px; }
+    form label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="number"], input[type="password"], input[type="email"], textarea, select { width: 100%; max-width: 520px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    button, input[type="submit"] { padding: 8px 16px; border-radius: 6px; border: 0; background: #1f4e78; color: #fff; font: inherit; cursor: pointer; }
+    button:hover, input[type="submit"]:hover { background: #163a5c; }
+    .helptext { font-size: 12px; color: #6b7280; display: block; }
+    .errorlist { color: #b91c1c; font-size: 13px; margin: 4px 0 0; padding-left: 18px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 14px; }
+    footer { text-align: center; color: #6b7280; font-size: 13px; padding: 24px 0; }
+    .btn-link { display: inline-block; margin-top: 8px; color: #1f4e78; }
+  </style>
+</head>
+<body>
+<header>
+  <a class="logo" href="{% url 'index' %}">Доска объявлений</a>
+  <nav>
+    <a href="{% url 'index' %}">Главная</a>
+    <a href="{% url 'add' %}">Подать объявление</a>
+    <a href="{% url 'rubrics' %}">Рубрики</a>
+    <a href="/admin/">Админка</a>
+    <a href="/bboard/api/rubrics/">API рубрик</a>
+    {% if user.is_authenticated %}
+      <span class="user">{{ user.username }}</span>
+      <form action="{% url 'logout' %}" method="post" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}?next={{ request.path }}">Войти</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Учебный проект samplesite · Django 5.1 · Django REST Framework + Simple JWT</footer>
+</body>
+</html>

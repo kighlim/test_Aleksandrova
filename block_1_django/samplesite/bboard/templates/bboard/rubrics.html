@@ -1,0 +1,32 @@
+{% extends 'layouts/basic.html' %}
+{% block title %}Рубрики{% endblock %}
+{% block content %}
+<h1>Управление рубриками</h1>
+<div class="card">
+  <form method="post">
+    {% csrf_token %}
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}
+      <ul class="errorlist">{{ formset.non_form_errors }}</ul>
+    {% endif %}
+    <table>
+      <thead>
+        <tr><th>Название</th><th style="width:120px;">Удалить</th></tr>
+      </thead>
+      <tbody>
+        {% for form in formset %}
+          <tr>
+            <td>
+              {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+              {{ form.name }}
+              {{ form.name.errors }}
+            </td>
+            <td>{{ form.DELETE }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p style="margin-top:12px;"><button type="submit">Сохранить рубрики</button></p>
+  </form>
+</div>
+{% endblock %}

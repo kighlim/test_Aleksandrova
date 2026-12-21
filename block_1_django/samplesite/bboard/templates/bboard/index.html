@@ -1,0 +1,33 @@
+{% extends 'layouts/basic.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<div class="layout">
+  <aside>
+    <h3>Рубрики</h3>
+    <ul>
+      {% for r in rubrics %}
+        <li><a href="{% url 'rubric_bbs' rubric_id=r.pk %}">{{ r.name }}</a></li>
+      {% empty %}
+        <li>Рубрик пока нет</li>
+      {% endfor %}
+    </ul>
+  </aside>
+  <section class="content">
+    <h1>Все объявления</h1>
+    {% for bb in bbs %}
+      <article class="card">
+        <h2><a href="{% url 'detail' pk=bb.pk %}">{{ bb.title }}</a></h2>
+        {% if bb.content %}<p>{{ bb.content|truncatewords:20 }}</p>{% endif %}
+        <p class="meta">
+          Рубрика: {{ bb.rubric.name }} · {{ bb.get_kind_display }} ·
+          Цена: {% if bb.price %}{{ bb.price }} ₽{% else %}договорная{% endif %} ·
+          {{ bb.published|date:"d.m.Y H:i" }}
+        </p>
+      </article>
+    {% empty %}
+      <p>Объявлений пока нет. <a href="{% url 'add' %}">Подать первое объявление</a>.</p>
+    {% endfor %}
+    {% include 'bboard/_pagination.html' %}
+  </section>
+</div>
+{% endblock %}

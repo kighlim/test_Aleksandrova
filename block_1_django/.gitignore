@@ -1,0 +1,27 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+env/
+
+# Кэш и служебные файлы Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Локальные настройки и секреты
+.env
+*.log
+db.sqlite3-journal
+
+# Загруженные пользователями медиафайлы
+samplesite/media/
+
+# IDE и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Примечание: samplesite/db.sqlite3 оставлен в репозитории,
+# чтобы сайт открывался сразу с тестовыми данными (admin / admin123).
